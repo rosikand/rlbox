@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rlbox"
+version = "0.0.1"
+description = "Tiny RL toy data tasks (addition, multiplication, ...) for sandboxing GRPO and similar algorithms."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Ro Sikand" }]
+license = { text = "MIT" }
+dependencies = [
+    "datasets>=2.14",
+]
+
+[project.optional-dependencies]
+trl = ["trl>=0.11", "transformers>=4.40", "torch>=2.0"]
+eval = ["torch>=2.0", "transformers>=4.40", "tqdm"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
